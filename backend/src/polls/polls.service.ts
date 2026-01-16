@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { CreatePollDto } from './dto/create-poll.dto';
-import { UpdatePollDto } from './dto/update-poll.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Poll } from 'src/app/entities/poll.entity';
 import { Repository } from 'typeorm';
@@ -24,7 +23,7 @@ export class PollsService {
     return `This action returns a #${id} poll`;
   }
 
-  update(id: number, updatePollDto: UpdatePollDto) {
+  update(id: number) {
     return `This action updates a #${id} poll`;
   }
 

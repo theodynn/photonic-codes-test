@@ -14,10 +14,10 @@ import { UpdatePollDto } from './dto/update-poll.dto';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
 @Controller('polls')
+@UseGuards(JwtAuthGuard)
 export class PollsController {
   constructor(private readonly pollsService: PollsService) {}
 
-  @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() createPollDto: CreatePollDto) {
     return this.pollsService.create(createPollDto);
@@ -34,8 +34,8 @@ export class PollsController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePollDto: UpdatePollDto) {
-    return this.pollsService.update(+id, updatePollDto);
+  update(@Param('id') id: string) {
+    return this.pollsService.update(+id);
   }
 
   @Delete(':id')

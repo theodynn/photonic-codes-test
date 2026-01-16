@@ -1,0 +1,46 @@
+<div class="poll-list-container">
+  <h1>Polls</h1>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading polls...</p>
+    </div>
+  }
+
+  @if (error() && !loading()) {
+    <div class="error-state">
+      <p class="error-message">{{ error() }}</p>
+      <button class="retry-button" (click)="retry()">Retry</button>
+    </div>
+  }
+
+  @if (!loading() && !error() && polls().length === 0) {
+    <div class="empty-state">
+      <p>No polls available yet.</p>
+    </div>
+  }
+
+  @if (!loading() && !error() && polls().length > 0) {
+    <div class="polls-list">
+      @for (poll of polls(); track trackByPollId($index, poll)) {
+        <div class="poll-item">
+          <h2 class="poll-title">{{ poll.title }}</h2>
+          <div class="poll-options">
+            <div class="option">
+              <span class="option-label">Option A:</span>
+              <span class="option-text">{{ poll.optionA }}</span>
+            </div>
+            <div class="option">
+              <span class="option-label">Option B:</span>
+              <span class="option-text">{{ poll.optionB }}</span>
+            </div>
+          </div>
+          <div class="poll-date">
+            Created: {{ poll.createdAt | date: 'medium' }}
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
